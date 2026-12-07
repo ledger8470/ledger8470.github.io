@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坏男孩导航 - 潮流男装穿搭与生活指南</title>
+<meta name="description" content="坏男孩导航是一个专注潮流男装与生活方式的内容品牌，为喜欢街头文化的年轻人提供穿搭指南、新品资讯与城市生活灵感。">
+<meta name="keywords" content="坏男孩导航,潮流男装,街头穿搭,男士穿搭,生活指南">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --ink:#14181f;
+    --ink-2:#2b323d;
+    --muted:#5c6675;
+    --line:#e2e6ee;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --brand:#2f4bff;
+    --brand-2:#0b1f66;
+    --accent:#ff5a2e;
+    --accent-soft:#fff0eb;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(20,24,31,.08);
+    --shadow-lg:0 18px 46px rgba(20,24,31,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  h1{font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:-.02em}
+  h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+  h3{font-size:clamp(1.08rem,1.7vw,1.25rem)}
+  p{margin:0 0 1em}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:100;background:var(--brand);color:#fff;padding:.6em 1em;border-radius:8px}
+
+  /* ---------- 头部导航 ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;gap:1.2rem;padding:.7rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;color:var(--ink-2);letter-spacing:.02em}
+  .logo:hover{text-decoration:none}
+  .logo .mark{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--brand),var(--brand-2));
+    color:#fff;font-size:.95rem;font-weight:900;letter-spacing:.04em;
+    box-shadow:0 6px 14px rgba(47,75,255,.32);
+  }
+  .logo small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.18em;line-height:1}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);
+    font-size:.94rem;font-weight:600;transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:#eef1ff;color:var(--brand);text-decoration:none}
+  nav.main a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .nav-toggle{
+    display:none;margin-left:auto;border:1px solid var(--line);background:var(--card);
+    width:44px;height:42px;border-radius:11px;cursor:pointer;padding:0;align-items:center;justify-content:center;
+  }
+  .nav-toggle span{display:block;width:19px;height:2px;background:var(--ink-2);position:relative;transition:.25s}
+  .nav-toggle span::before,.nav-toggle span::after{
+    content:"";position:absolute;left:0;width:19px;height:2px;background:var(--ink-2);transition:.25s;
+  }
+  .nav-toggle span::before{top:-6px}
+  .nav-toggle span::after{top:6px}
+  .nav-toggle[aria-expanded="true"] span{background:transparent}
+  .nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 460px at 88% -10%,rgba(47,75,255,.18),transparent 62%),
+      radial-gradient(760px 400px at 4% 110%,rgba(255,90,46,.16),transparent 60%),
+      linear-gradient(180deg,#ffffff,#f2f5ff);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;padding:clamp(2.2rem,5vw,4rem) 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;
+    letter-spacing:.14em;color:var(--brand);background:#eaefff;
+    padding:.36rem .8rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .hero h1{margin-bottom:.5rem}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p.lead{font-size:1.05rem;color:var(--muted);max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    padding:.78rem 1.5rem;border-radius:12px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid rgba(47,75,255,.36);outline-offset:2px}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(47,75,255,.3)}
+  .btn-primary:hover{background:#2540e0}
+  .btn-ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#c4cdf5;box-shadow:var(--shadow)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.9rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+  .hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-2);letter-spacing:-.01em}
+  .hero-stats div span{font-size:.82rem;color:var(--muted)}
+  .hero-figure{position:relative}
+  .hero-figure img{border-radius:var(--radius);box-shadow:var(--shadow-lg);aspect-ratio:4/3.2;object-fit:cover}
+  .hero-tag{
+    position:absolute;right:.9rem;bottom:.9rem;background:rgba(255,255,255,.94);
+    border-radius:12px;padding:.55rem .85rem;font-size:.78rem;font-weight:700;color:var(--ink-2);
+    box-shadow:var(--shadow);backdrop-filter:blur(6px);
+  }
+
+  /* ---------- 通用区块 ---------- */
+  section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .sec-head p{color:var(--muted);margin:0;max-width:40em}
+  .kicker{font-size:.76rem;font-weight:800;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:.4rem}
+  .band{background:#fff;border-block:1px solid var(--line)}
+
+  /* ---------- 卡片网格 ---------- */
+  .grid{display:grid;gap:1.3rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 4px 14px rgba(20,24,31,.05);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c9d2f7}
+  .card img{aspect-ratio:16/10;object-fit:cover}
+  .card .body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+  .chip{
+    align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.06em;
+    color:var(--brand);background:#edf1ff;padding:.2rem .6rem;border-radius:999px;
+  }
+  .chip.warm{color:#c93a11;background:var(--accent-soft)}
+  .card h3{margin:.15rem 0 0}
+  .card p{font-size:.9rem;color:var(--muted);margin:0}
+  .card .meta{margin-top:auto;padding-top:.8rem;font-size:.78rem;color:#8a93a3;display:flex;gap:.7rem;flex-wrap:wrap}
+
+  /* ---------- 筛选 + 搜索 ---------- */
+  .toolbar{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;margin-bottom:1.6rem}
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap}
+  .filter{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:.45rem .95rem;border-radius:999px;font-size:.86rem;font-weight:700;cursor:pointer;
+    transition:.18s;
+  }
+  .filter:hover{border-color:#b9c4f4;color:var(--brand)}
+  .filter[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .filter:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+  .search{margin-left:auto;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.35rem .5rem .35rem .85rem;min-width:min(320px,100%)}
+  .search input{border:0;outline:0;font:inherit;font-size:.9rem;padding:.35rem 0;flex:1;background:transparent;color:var(--ink)}
+  .search .go{border:0;background:var(--brand);color:#fff;font-weight:700;font-size:.84rem;border-radius:9px;padding:.45rem .9rem;cursor:pointer}
+  .search .go:hover{background:#2540e0}
+  .empty{display:none;padding:2rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+  .empty.show{display:block}
+
+  /* ---------- 导读列表 ---------- */
+  .list{display:grid;gap:1rem}
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.3rem;
+    display:grid;grid-template-columns:auto 1fr auto;gap:1.1rem;align-items:center;transition:.2s;
+  }
+  .item:hover{border-color:#c9d2f7;box-shadow:var(--shadow)}
+  .item .num{font-size:1.5rem;font-weight:900;color:#c3cbf6;letter-spacing:-.03em;min-width:2.2rem}
+  .item h3{margin:0 0 .2rem;font-size:1.03rem}
+  .item p{margin:0;font-size:.88rem;color:var(--muted)}
+  .item .tag{font-size:.75rem;font-weight:700;color:var(--accent);white-space:nowrap}
+
+  /* ---------- 互动条 ---------- */
+  .actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.9rem}
+  .mini{
+    display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+    color:var(--muted);font-size:.8rem;font-weight:700;padding:.4rem .8rem;border-radius:999px;cursor:pointer;transition:.18s;
+  }
+  .mini:hover{border-color:#b9c4f4;color:var(--brand)}
+  .mini:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .mini.on{background:#eef1ff;border-color:#b9c4f4;color:var(--brand)}
+  .mini.on.save{background:var(--accent-soft);border-color:#ffc9b6;color:#c93a11}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:.7rem;max-width:880px;margin-inline:auto}
+  .qa{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+  .qa button{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    background:none;border:0;text-align:left;padding:1rem 1.2rem;font:inherit;font-weight:700;
+    color:var(--ink-2);cursor:pointer;
+  }
+  .qa button:hover{color:var(--brand)}
+  .qa button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  .qa .sign{font-size:1.2rem;color:var(--brand);transition:transform .25s;flex:none}
+  .qa button[aria-expanded="true"] .sign{transform:rotate(45deg)}
+  .qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .qa .ans p{padding:0 1.2rem 1.1rem;margin:0;color:var(--muted);font-size:.93rem}
+
+  /* ---------- 关于 / 订阅 ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+  .about img{border-radius:var(--radius);box-shadow:var(--shadow)}
+  .about ul{margin:1rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+  .about ul li{margin-bottom:.4rem}
+  .sub-form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+  .sub-form input{
+    flex:1;min-width:180px;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);
+    font:inherit;font-size:.92rem;background:#fff;
+  }
+  .sub-form input:focus{outline:2px solid rgba(47,75,255,.4);border-color:var(--brand)}
+  .toast-note{font-size:.84rem;color:var(--brand);margin-top:.7rem;min-height:1.4em}
+
+  /* ---------- 页脚 ---------- */
+  footer.site{background:#101728;color:#c7cfdf;padding:3rem 0 1.6rem;font-size:.9rem}
+  footer.site a{color:#dfe5f4}
+  footer.site a:hover{color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+  .foot-grid h4{color:#fff;font-size:.9rem;letter-spacing:.06em;margin:0 0 .8rem}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+  .foot-brand .mark{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--brand),#4d68ff);color:#fff;font-weight:900;font-size:.95rem;
+  }
+  .foot-brand p{margin:.9rem 0 0;color:#93a0b8;max-width:26em}
+  .foot-bottom{
+    margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid #24304a;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8a97b0;font-size:.82rem;
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  #toTop{
+    position:fixed;right:clamp(12px,3vw,26px);bottom:clamp(14px,3vw,26px);z-index:60;
+    width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;
+    font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(47,75,255,.4);
+    opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;transform:none}
+  #toTop:hover{background:#2540e0}
+
+  /* ---------- Toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;
+    background:#14181f;color:#fff;padding:.65rem 1.15rem;border-radius:10px;font-size:.86rem;
+    opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow-lg);max-width:88vw;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+    .hero-figure{order:-1}
+    .hero-figure img{aspect-ratio:16/9}
+    .g3{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
+    .about{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:flex}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);margin-left:0;display:none;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;padding:.6rem .9rem 1rem;gap:.15rem}
+    nav.main a{padding:.7rem .8rem;border-radius:10px}
+    .navbar{flex-wrap:wrap}
+    .g3,.g2{grid-template-columns:1fr}
+    .item{grid-template-columns:auto 1fr}
+    .item .tag{grid-column:2;justify-self:start}
+    .search{margin-left:0;width:100%}
+    .hero-stats{gap:1.1rem}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .sec-head{align-items:flex-start}
+  }
+  @media (max-width:480px){
+    body{font-size:15px}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-stats div strong{font-size:1.15rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="navbar">
+      <a class="logo" href="#top" aria-label="坏男孩导航首页">
+        <span class="mark" aria-hidden="true">BN</span>
+        <span>坏男孩导航
+          <small>BADBOY NAV</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="main" id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#picks">本期精选</a></li>
+          <li><a href="#style">穿搭指南</a></li>
+          <li><a href="#city">城市生活</a></li>
+          <li><a href="#list">编辑导读</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#about">关于我们</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">潮流男装 · 街头文化 · 城市生活</span>
+        <h1 id="hero-title">坏男孩导航</h1>
+        <p class="lead">坏男孩导航是一个面向年轻男性的潮流内容与生活入口：我们把街头穿搭、单品资讯、城市漫游与生活方式整理成清晰的路标，让你在风格选择上少走弯路，多一点笃定。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#picks">查看本期精选</a>
+          <a class="btn btn-ghost" href="#style">阅读穿搭指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>180+</strong><span>收录风格条目</span></div>
+          <div><strong>42</strong><span>城市漫游点位</span></div>
+          <div><strong>每周 3 期</strong><span>更新频率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1200&q=70"
+             alt="街头风格的年轻男性身穿深色外套与工装裤，站在城市路口" width="1200" height="960" loading="eager">
+        <figcaption class="hero-tag">街头风格 · 本色表达</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 精选 -->
+  <section id="picks" class="band" aria-labelledby="picks-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">本期精选</div>
+          <h2 id="picks-title">值得放进衣橱的六组方向</h2>
+          <p>坏男孩导航每期从廓形、材质、配色与场景四个维度筛选方向，覆盖通勤、周末与夜出三类高频场景。</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="按风格筛选">
+          <button class="filter" data-cat="all" aria-pressed="true">全部</button>
+          <button class="filter" data-cat="street" aria-pressed="false">街头</button>
+          <button class="filter" data-cat="casual" aria-pressed="false">日常</button>
+          <button class="filter" data-cat="night" aria-pressed="false">夜出</button>
+        </div>
+        <div class="search">
+          <label for="searchInput" class="skip">搜索精选内容</label>
+          <input id="searchInput" type="search" placeholder="搜索 外套 / 工装 / 牛仔…" autocomplete="off">
+          <button class="go" id="searchBtn" type="button">筛选</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="pickGrid">
+        <article class="card" data-cat="street" data-text="深色工装外套 街头 廓形 叠穿">
+          <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=65" alt="模特身着深蓝色工装外套与宽松长裤的街头造型" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip">街头</span>
+            <h3>深色工装外套：廓形与分量感</h3>
+            <p>选择肩线略落、下摆偏短的版型，搭配直筒裤能把重心收在腰线位置，整体更利落。</p>
+            <div class="meta"><span>材质：棉质斜纹</span><span>场景：城市出街</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="casual" data-text="粗针织衫 日常 层次 中性色 叠穿">
+          <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=900&q=65" alt="男性穿着灰色粗针织衫坐在室内窗边，光线柔和" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip">日常</span>
+            <h3>粗针织衫：秋冬的柔软层次</h3>
+            <p>灰、藏蓝、深绿三类中性色最耐穿，内搭白衬衫只露出领口与袖口，就足够有分寸。</p>
+            <div class="meta"><span>材质：羊毛混纺</span><span>场景：通勤与聚会</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night" data-text="黑色皮质夹克 夜出 挺括 灯光">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=65" alt="穿着黑色皮夹克的男性在夜晚城市灯光前侧身站立" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip warm">夜出</span>
+            <h3>皮夹克：夜间的挺括轮廓</h3>
+            <p>短款皮夹克配深色牛仔裤是最稳的组合，鞋款选低帮或切尔西靴，收尾干净不拖沓。</p>
+            <div class="meta"><span>材质：牛皮 / 羊皮</span><span>场景：夜晚聚会</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="casual" data-text="白衬衫 日常 剪裁 领型 通勤">
+          <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=65" alt="白色衬衫特写，展示挺括领型与袖口细节" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip">日常</span>
+            <h3>白衬衫：衣橱里的基准线</h3>
+            <p>看三个细节：领座高度、袖笼收束与门襟平整度。合身的白衬衫能撑起大部分外套。</p>
+            <div class="meta"><span>材质：高支棉</span><span>场景：会议与约会</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="street" data-text="牛仔外套 街头 水洗 复古 叠穿">
+          <img src="https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?auto=format&fit=crop&w=900&q=65" alt="男性身穿水洗牛仔外套站在砖墙前，光线自然" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip">街头</span>
+            <h3>水洗牛仔：越穿越有故事</h3>
+            <p>中蓝水洗最百搭，深色更正式。搭配同色系裤子时，用不同深浅拉开层次会更耐看。</p>
+            <div class="meta"><span>材质：12oz 丹宁</span><span>场景：周末出行</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night" data-text="连帽卫衣 夜出 运动 混搭 舒适">
+          <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=65" alt="穿着连帽卫衣的男性在夜色街头行走的背影" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip warm">夜出</span>
+            <h3>连帽卫衣：运动与正装的混搭</h3>
+            <p>厚实面料更挺，帽子立体不塌。外搭大衣或短夹克，能把休闲感收进更讲究的轮廓里。</p>
+            <div class="meta"><span>材质：抓绒棉</span><span>场景：夜跑与聚会</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="pickEmpty">没有匹配的内容，试试换个关键词，例如「外套」「牛仔」或「夜出」。</p>
+
+      <div class="actions" aria-label="内容互动">
+        <button class="mini like" data-count="128" type="button">♥ 有用 <span class="n">128</span></button>
+        <button class="mini save" type="button">☆ 收藏本期</button>
+        <button class="mini copy" type="button" data-copy="https://badboynav.example.com/#picks">⧉ 复制链接</button>
+        <button class="mini share" type="button">↗ 分享给朋友</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 穿搭指南 -->
+  <section id="style" aria-labelledby="style-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">穿搭指南</div>
+          <h2 id="style-title">从身形到配色，三步找到自己的路标</h2>
+          <p>坏男孩导航不主张复制某一种“标准帅”，而是提供一套可以反复使用的方法：先定轮廓，再定材质，最后定颜色。</p>
+        </div>
+      </div>
+
+      <div class="grid g3">
+        <article class="card" style="padding:1.4rem 1.35rem">
+          <span class="chip">第一步</span>
+          <h3>先定轮廓</h3>
+          <p>肩宽、衣长与裤型决定第一眼印象。上身偏瘦可借助落肩与叠穿增加体积；肩背较宽则选择合肩线、稍短下摆的款式，避免视觉横向扩张。裤子以直筒和微锥形为主，脚踝处留一点空间会更轻。</p>
+          <p style="color:#8a93a3;font-size:.82rem;margin:0">关键词：肩线 / 下摆 / 裤长</p>
+        </article>
+        <article class="card" style="padding:1.4rem 1.35rem">
+          <span class="chip">第二步</span>
+          <h3>再定材质</h3>
+          <p>同色不同料，是男装里最容易被忽略的高级感。棉质哑光、皮质微光、羊毛绒面，三种质感放在一起会自然分层。秋冬把厚针织放在内层、硬挺外套放在外层，轮廓更稳，行动也更自在。</p>
+          <p style="color:#8a93a3;font-size:.82rem;margin:0">关键词：哑光 / 挺括 / 混纺</p>
+        </article>
+        <article class="card" style="padding:1.4rem 1.35rem">
+          <span class="chip">第三步</span>
+          <h3>最后定配色</h3>
+          <p>以深蓝、炭灰、军绿为基本盘，再用一处亮色收口：橙红针织帽、亮面腰包或一双白底球鞋。全身上下不超过三种主色，是最稳妥的比例。想更锋利，就把亮色留给配饰，而不是大面积单品。</p>
+          <p style="color:#8a93a3;font-size:.82rem;margin:0">关键词：中性色 / 亮色点缀</p>
+        </article>
+      </div>
+
+      <div class="grid g2" style="margin-top:1.4rem">
+        <figure style="margin:0;position:relative">
+          <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=65" alt="陈列整齐的男装店铺，衣架上挂着多件外套与衬衫" style="border-radius:var(--radius);box-shadow:var(--shadow)" loading="lazy" width="1000" height="700">
+        </figure>
+        <div style="display:flex;flex-direction:column;justify-content:center">
+          <h3>为衣橱做一次减法</h3>
+          <p style="color:var(--muted)">坏男孩导航建议每季只保留三件主力外套、两条常穿长裤与五件内搭。数量减少之后，搭配组合反而变多，早上出门的决策时间也会明显缩短。判断标准很简单：过去三个月没穿过，且不能与现有单品组成三种以上搭配的，可以暂时收进箱底。</p>
+          <p style="color:var(--muted)">当基础盘稳定下来，再为当季趋势留一到两个位置。这样既能保持个人风格，也不会被流行牵着走。</p>
+          <div class="actions" style="margin-top:.4rem">
+            <button class="mini like" data-count="96" type="button">♥ 有用 <span class="n">96</span></button>
+            <button class="mini save" type="button">☆ 收藏指南</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 城市生活 -->
+  <section id="city" class="band" aria-labelledby="city-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">城市生活</div>
+          <h2 id="city-title">风格发生在街道上</h2>
+          <p>衣服只是开始，真正的气质来自你怎么过日子。坏男孩导航沿着城市街区，记录值得停留的店、展与角落。</p>
+        </div>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=65" alt="城市街角的独立男装买手店橱窗，陈列深色外套" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip">探店</span>
+            <h3>独立买手店：学会摸面料</h3>
+            <p>比起线上的详情页，实体店最大的价值是手感。把面料翻过来看织法、捏一下回弹，比看十张图都准。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=65" alt="开放办公空间内年轻男性围坐讨论，桌面放着笔记本" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip">社羣</span>
+            <h3>城市夜谈：聊聊风格焦虑</h3>
+            <p>我们每个月组织一次小规模线下交流，聊衣橱、聊工作，也聊那些不太好意思说出口的自我怀疑。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=65" alt="夜晚山脊与星空，冷色调光线勾勒出轮廓" loading="lazy" width="900" height="560">
+          <div class="body">
+            <span class="chip">出走</span>
+            <h3>周末出走：两天一夜的装备清单</h3>
+            <p>一件防风外套、一条耐磨长裤、一双走路舒服的鞋，加上可压缩的背包，足够应付大多数近郊路线。</p>
+          </div>
+        </article>
+      </div>
+      <div class="actions" aria-label="城市生活互动">
+        <button class="mini like" data-count="74" type="button">♥ 有用 <span class="n">74</span></button>
+        <button class="mini save" type="button">☆ 收藏街区</button>
+        <button class="mini copy" type="button" data-copy="https://badboynav.example.com/#city">⧉ 复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 编辑导读 -->
+  <section id="list" aria-labelledby="list-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">编辑导读</div>
+          <h2 id="list-title">本周值得读的五篇</h2>
+          <p>坏男孩导航编辑部每周整理一份清单，只推荐自己真的看过、用过、走过的东西。</p>
+        </div>
+      </div>
+      <div class="list">
+        <div class="item">
+          <div class="num">01</div>
+          <div>
+            <h3>一件外套的三年：从新品到旧化</h3>
+            <p>记录一件棉质工装外套的褪色轨迹，以及为什么适度的使用痕迹比全新更有说服力。</p>
+          </div>
+          <span class="tag">长篇</span>
+        </div>
+        <div class="item">
+          <div class="num">02</div>
+          <div>
+            <h3>球鞋保养的五个常见误区</h3>
+            <p>过度清洗、暴晒、用错刷子，都会让鞋面加速老化。我们把实用做法整理成了清单。</p>
+          </div>
+          <span class="tag">实用</span>
+        </div>
+        <div class="item">
+          <div class="num">03</div>
+          <div>
+            <h3>面试当天的穿搭分寸</h3>
+            <p>不是所有岗位都适合全套西装。按行业氛围调整正式度，往往更容易留下好印象。</p>
+          </div>
+          <span class="tag">场景</span>
+        </div>
+        <div class="item">
+          <div class="num">04</div>
+          <div>
+            <h3>配色练习：从一张电影剧照开始</h3>
+            <p>把画面里的颜色提取出来，再映射到衣服上，是训练审美直觉的有效方法。</p>
+          </div>
+          <span class="tag">方法</span>
+        </div>
+        <div class="item">
+          <div class="num">05</div>
+          <div>
+            <h3>背包里的四件随身物</h3>
+            <p>纸巾、充电宝、润唇膏、折叠伞。它们不酷，但能在关键时刻救场。</p>
+          </div>
+          <span class="tag">轻读</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head" style="justify-content:center;text-align:center;flex-direction:column;align-items:center">
+        <div>
+          <div class="kicker">常见问答</div>
+          <h2 id="faq-title">你可能想了解的几件事</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <div class="qa">
+          <button aria-expanded="false">坏男孩导航会推荐具体品牌吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>会，但只在内容里自然出现。我们的原则是先讲判断方法，再给参考选项，避免让读者把某个品牌当成唯一答案。</p></div>
+        </div>
+        <div class="qa">
+          <button aria-expanded="false">预算有限怎么开始整理衣橱？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>先把最常穿的五套搭配固定下来，找出缺口再买。优先级建议是鞋 &gt; 外套 &gt; 长裤 &gt; 内搭，因为前三者对整体印象的影响更大。</p></div>
+        </div>
+        <div class="qa">
+          <button aria-expanded="false">内容多久更新一次？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>精选与导读每周更新，城市生活板块按实际走访节奏发布。遇到重要节点会做专题合集，方便集中查看。</p></div>
+        </div>
+        <div class="qa">
+          <button aria-expanded="false">可以投稿或合作吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>可以。我们更欢迎带真实体验的内容，比如一条街区的走访记录、一件衣服的长期使用报告。请在页脚留下联系方式，编辑会在一周内回复。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1521341057461-6eb5f40b07ab?auto=format&fit=crop&w=1000&q=65" alt="两位年轻男性在街头并肩行走，穿着简约外套与牛仔裤" loading="lazy" width="1000" height="750">
+        </figure>
+        <div>
+          <div class="kicker">关于我们</div>
+          <h2 id="about-title">我们相信风格是一种自我表达</h2>
+          <p style="color:var(--muted)">坏男孩导航起步于一份手写清单：把身边朋友反复问到的穿搭问题、常去的店铺、想买又拿不准的单品记下来，再一条条去找答案。三年来，这份清单变成网站、变成每周的更新、也变成许多人的出行与购物参考。</p>
+          <p style="color:var(--muted)">我们不使用夸张的标题，也不承诺穿上某件衣服就能变成另一个人。我们只做一件事——把判断的依据讲清楚，把选择权还给你。</p>
+          <ul>
+            <li>内容原创，观点明确，接受更正</li>
+            <li>不发布未经体验的产品结论</li>
+            <li>尊重不同的身材、预算与审美取向</li>
+          </ul>
+          <form class="sub-form" id="subForm" novalidate>
+            <label for="subEmail" class="skip">邮箱地址</label>
+            <input id="subEmail" type="email" placeholder="留下邮箱，接收每周清单" required>
+            <button class="btn btn-primary" type="submit">订阅</button>
+          </form>
+          <p class="toast-note" id="subNote" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div style="display:flex;align-items:center;gap:.7rem">
+          <span class="mark" aria-hidden="true">BN</span>
+          <strong style="color:#fff;font-size:1rem">坏男孩导航</strong>
+        </div>
+        <p>潮流男装与城市生活的内容入口。用清晰的判断，替代盲目的跟随。</p>
+      </div>
+      <div>
+        <h4>内容</h4>
+        <ul>
+          <li><a href="#picks">本期精选</a></li>
+          <li><a href="#style">穿搭指南</a></li>
+          <li><a href="#city">城市生活</a></li>
+          <li><a href="#list">编辑导读</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#about">投稿合作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="mailto:hello@badboynav.example.com">hello@badboynav.example.com</a></li>
+          <li><a href="#top">回到页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 坏男孩导航 · 保留所有权利</span>
+      <span>内容仅供参考，请结合自身情况判断</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!open));
+    mainNav.classList.toggle('open', !open);
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navToggle.setAttribute('aria-expanded','false');
+      mainNav.classList.remove('open');
+    }
+  });
+
+  /* 筛选 + 搜索 */
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#pickGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyEl = document.getElementById('pickEmpty');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-text') || '') + ' ' + card.textContent.toLowerCase();
+      var catOk = activeCat === 'all' || cat === activeCat;
+      var qOk = !q || text.toLowerCase().indexOf(q) !== -1;
+      var ok = catOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyEl.classList.toggle('show', shown === 0);
+  }
+
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filters.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      activeCat = btn.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  var searchBtn = document.getElementById('searchBtn');
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    toast(searchInput.value.trim() ? '已按关键词筛选' : '已显示全部精选');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.mini.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      var n = btn.querySelector('.n');
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      n.textContent = on ? base + 1 : base;
+      toast(on ? '已标记为有用' : '已取消标记');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.mini.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏本期';
+      toast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.mini.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-copy') || window.location.href;
+      function done(){ toast('链接已复制到剪贴板'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+      }else{
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* 分享 */
+  document.querySelectorAll('.mini.share').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var data = { title: document.title, text: '坏男孩导航：潮流男装与城市生活指南', url: window.location.href };
+      if(navigator.share){
+        navigator.share(data).catch(function(){});
+      }else{
+        toast('请复制地址栏链接分享给朋友');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.qa button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var ans = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', String(!expanded));
+      ans.style.maxHeight = expanded ? '0px' : (ans.scrollHeight + 24) + 'px';
+    });
+  });
+
+  /* 订阅 */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subNote = document.getElementById('subNote');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = subEmail.value.trim();
+    if(!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      subNote.textContent = '请输入有效的邮箱地址';
+      subEmail.focus();
+      return;
+    }
+    subNote.textContent = '订阅成功，我们会在每周更新时通知你。';
+    subEmail.value = '';
+    toast('订阅成功');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "坏男孩导航",
+  "alternateName": "BADBOY NAV",
+  "url": "https://badboynav.example.com/",
+  "description": "坏男孩导航是专注潮流男装与城市生活的内容网站，提供穿搭指南、单品资讯与城市漫游灵感。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "坏男孩导航",
+    "email": "hello@badboynav.example.com"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://badboynav.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+  </html>
